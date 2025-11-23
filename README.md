@@ -2,6 +2,7 @@
 
 > **“芝士”就是力量！** 这是一个帮你把 AI 生成的内容变成“真·题库”的复习神器。
 
+动动考试不挂科的小手，给项目右上角点个star吧😎🥺
 
 
 ## 🤔 芝士什么？
@@ -39,25 +40,23 @@
 >
 > **JSON Structure Example:**
 >
-> JSON
->
-> ```
-> {
->   "id": "bank_custom_01",
->   "title": "Key Concepts Quiz",
->   "description": "A comprehensive quiz based on the provided document.",
->   "questions": [
->     {
->       "id": 1,
->       "question": "What is the primary function of...?",
->       "options": ["Option A", "Option B", "Option C", "Option D"],
->       "answer": "Option B",
->       "explanation": "Brief explanation of why Option B is correct based on the text."
->     }
->     // ... generate 50 items in total
->   ]
-> }
-> ```
+```JSON
+{
+    "id": "bank_custom_01",
+    "title": "Key Concepts Quiz",
+    "description": "A comprehensive quiz based on the provided document.",
+    "questions": [
+{
+    "id": 1,
+    "question": "What is the primary function of...?",
+    "options": ["Option A", "Option B", "Option C", "Option D"],
+    "answer": "Option B",
+    "explanation": "Brief explanation of why Option B is correct based on the text."
+}
+// ... generate 50 items in total
+]
+}
+```
 </details>
 
 
