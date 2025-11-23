@@ -1,0 +1,357 @@
+[{
+    "id": "kafka_chap2_quiz",
+    "title": "Chapter 2: Getting Started with Apache Kafka",
+    "description": "Quiz covering Kafka core concepts, architecture, installation, configuration, and command line operations based on the provided document.",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Which company originally developed Apache Kafka?",
+        "options": ["Google", "Facebook", "LinkedIn", "Yahoo"],
+        "answer": "LinkedIn",
+        "explanation": "Apache Kafka was originally developed by LinkedIn before becoming an open source project."
+      },
+      {
+        "id": 2,
+        "question": "What is the primary role of ZooKeeper in a standard Kafka cluster?",
+        "options": ["Storing message data", "Cluster coordination and management", "Producing messages", "Consuming messages"],
+        "answer": "Cluster coordination and management",
+        "explanation": "ZooKeeper is responsible for maintaining cluster metadata, ensuring reliability, and coordinating operations."
+      },
+      {
+        "id": 3,
+        "question": "As of Kafka version 2.8.0, what mode was introduced to reduce dependency on ZooKeeper?",
+        "options": ["ZkFree", "KRaft", "NoZK", "Standalone"],
+        "answer": "KRaft",
+        "explanation": "KRaft mode is a new controller election and cluster management mechanism that does not rely on ZooKeeper."
+      },
+      {
+        "id": 4,
+        "question": "In Kafka, a message is also referred to as a:",
+        "options": ["Packet", "Record or Event", "Signal", "Datagram"],
+        "answer": "Record or Event",
+        "explanation": "Each message in Kafka is also called a record or an event."
+      },
+      {
+        "id": 5,
+        "question": "Messages of different categories in Kafka are stored in:",
+        "options": ["Queues", "Topics", "Buckets", "Files"],
+        "answer": "Topics",
+        "explanation": "Kafka classifies messages by topic, which serves as a category for the messages."
+      },
+      {
+        "id": 6,
+        "question": "To enable horizontal expansion and parallel processing, a topic is divided into:",
+        "options": ["Segments", "Replicas", "Partitions", "Blocks"],
+        "answer": "Partitions",
+        "explanation": "Topics are physically divided into multiple partitions to support greater data volume and concurrent processing."
+      },
+      {
+        "id": 7,
+        "question": "Which of the following is true regarding message ordering in Kafka?",
+        "options": ["Order is guaranteed globally across the entire topic", "Order is guaranteed only within a single partition", "Order is never guaranteed", "Order is guaranteed across all consumers"],
+        "answer": "Order is guaranteed only within a single partition",
+        "explanation": "Because a topic contains multiple partitions, order is not guaranteed across the whole topic, but it is guaranteed within a single partition."
+      },
+      {
+        "id": 8,
+        "question": "What is the default retention time for messages in Kafka?",
+        "options": ["24 hours", "48 hours", "168 hours (7 days)", "30 days"],
+        "answer": "168 hours (7 days)",
+        "explanation": "The default value for message retention is 168 hours, which equals one week."
+      },
+      {
+        "id": 9,
+        "question": "Which parameter is used to configure the message retention time in hours?",
+        "options": ["log.retention.hours", "message.ttl", "topic.retention.time", "log.cleaner.enable"],
+        "answer": "log.retention.hours",
+        "explanation": "Kafka uses the log.retention.hours parameter to configure the retention time of messages."
+      },
+      {
+        "id": 10,
+        "question": "What mechanism does Kafka use to uniquely identify a record within a partition?",
+        "options": ["UUID", "Index", "Offset", "Timestamp"],
+        "answer": "Offset",
+        "explanation": "An offset is a continuously increasing integer value that uniquely identifies a record in a partition."
+      },
+      {
+        "id": 11,
+        "question": "In a Kafka consumer group, how many consumers from the same group can consume from a single partition?",
+        "options": ["Multiple consumers", "Exactly one consumer", "All consumers in the group", "None"],
+        "answer": "Exactly one consumer",
+        "explanation": "Kafka stipulates that multiple consumers in the same consumer group are not allowed to consume messages from the same partition."
+      },
+      {
+        "id": 12,
+        "question": "What is the benefit of using 'Batch' transmission in Kafka?",
+        "options": ["Guarantees strict ordering", "Reduces network overhead and increases throughput", "Eliminates the need for Zookeeper", "Encrypts data automatically"],
+        "answer": "Reduces network overhead and increases throughput",
+        "explanation": "Batch processing allows messages to be sent in groups, reducing network overhead compared to sending messages individually."
+      },
+      {
+        "id": 13,
+        "question": "What are the two types of replicas for a Kafka partition?",
+        "options": ["Master and Slave", "Primary and Secondary", "Leader and Follower", "Active and Passive"],
+        "answer": "Leader and Follower",
+        "explanation": "The replicas of a partition are divided into leader replica and follower replica."
+      },
+      {
+        "id": 14,
+        "question": "Which replica handles all read and write requests from producers and consumers?",
+        "options": ["Follower", "Leader", "Both Leader and Follower", "The Controller"],
+        "answer": "Leader",
+        "explanation": "All producers and consumers send requests to the leader replica to write and read messages."
+      },
+      {
+        "id": 15,
+        "question": "What is the primary task of a Follower replica?",
+        "options": ["Process client read requests", "Process client write requests", "Rebalance the cluster", "Copy messages from the Leader to stay in sync"],
+        "answer": "Copy messages from the Leader to stay in sync",
+        "explanation": "The follower replica does not process client requests; its task is to copy messages from the leader to maintain data consistency."
+      },
+      {
+        "id": 16,
+        "question": "What happens if the Leader replica crashes?",
+        "options": ["The partition becomes unavailable permanently", "A Follower is selected as the new Leader", "The topic is deleted", "Zookeeper takes over write operations"],
+        "answer": "A Follower is selected as the new Leader",
+        "explanation": "If the leader crashes, one of the remaining follower replicas is selected as the new leader."
+      },
+      {
+        "id": 17,
+        "question": "Producers use which mode to send messages to the broker?",
+        "options": ["Pull", "Push", "Polling", "Fetch"],
+        "answer": "Push",
+        "explanation": "Producers use the Push mode to send messages to the broker."
+      },
+      {
+        "id": 18,
+        "question": "Consumers use which mode to retrieve messages from the broker?",
+        "options": ["Pull", "Push", "Notify", "Interrupt"],
+        "answer": "Pull",
+        "explanation": "Consumers use the Pull mode to subscribe and consume messages from the broker."
+      },
+      {
+        "id": 19,
+        "question": "By default, how does a producer distribute messages to partitions if no key is specified?",
+        "options": ["Writes to partition 0 only", "Evenly distributes to all partitions", "Randomly selects one partition and sticks to it", "Writes to the leader broker only"],
+        "answer": "Evenly distributes to all partitions",
+        "explanation": "By default, the producer will evenly distribute messages to all partitions of a specific topic."
+      },
+      {
+        "id": 20,
+        "question": "If a message key is provided, how is the target partition determined?",
+        "options": ["Randomly", "Round-robin", "By the hash value of the key", "By the timestamp"],
+        "answer": "By the hash value of the key",
+        "explanation": "The hash value of the message key is used to determine the storage location (partition) of messages."
+      },
+      {
+        "id": 21,
+        "question": "What operating system is recommended for a Kafka production environment?",
+        "options": ["Windows", "Linux", "macOS", "Solaris"],
+        "answer": "Linux",
+        "explanation": "The I/O model and zero copy technology of Linux are more efficient, making it suitable for production."
+      },
+      {
+        "id": 22,
+        "question": "What is the purpose of the 'broker.id' configuration?",
+        "options": ["To specify the port number", "To uniquely identify a broker in the cluster", "To set the memory limit", "To define the log directory"],
+        "answer": "To uniquely identify a broker in the cluster",
+        "explanation": "Each Kafka broker needs a unique identifier (broker.id) for internal communication and coordination."
+      },
+      {
+        "id": 23,
+        "question": "Which configuration parameter specifies the directories where Kafka stores log data?",
+        "options": ["data.dir", "log.dirs", "store.path", "zookeeper.connect"],
+        "answer": "log.dirs",
+        "explanation": "The log.dirs parameter configures the log storage paths."
+      },
+      {
+        "id": 24,
+        "question": "What is the recommended setting for 'auto.create.topics.enable' in a production environment?",
+        "options": ["true", "false", "null", "auto"],
+        "answer": "false",
+        "explanation": "It is recommended to set false to prevent automatic creation of topics to avoid resource waste and errors."
+      },
+      {
+        "id": 25,
+        "question": "What does the 'unclean.leader.election.enable=false' setting prioritize?",
+        "options": ["System Availability", "Data Reliability/Consistency", "Performance", "Throughput"],
+        "answer": "Data Reliability/Consistency",
+        "explanation": "Setting this to false indicates a preference for data reliability over system availability by disallowing out-of-sync replicas from becoming leaders."
+      },
+      {
+        "id": 26,
+        "question": "What is the default value for 'unclean.leader.election.enable' since Kafka 0.11.0.0?",
+        "options": ["true", "false", "1", "0"],
+        "answer": "false",
+        "explanation": "Since Kafka 0.11.0.0, the default value is false."
+      },
+      {
+        "id": 27,
+        "question": "What is a potential downside of enabling 'auto.leader.rebalance.enable'?",
+        "options": ["It stops all consumers", "It deletes old messages", "Frequent leader elections may impact performance", "It disables Zookeeper"],
+        "answer": "Frequent leader elections may impact performance",
+        "explanation": "Frequent leader elections caused by auto rebalancing may cause short service interruptions and performance impact."
+      },
+      {
+        "id": 28,
+        "question": "Which parameter limits the maximum size of a message a broker can receive?",
+        "options": ["message.max.bytes", "log.segment.bytes", "socket.send.buffer.bytes", "fetch.message.max.bytes"],
+        "answer": "message.max.bytes",
+        "explanation": "message.max.bytes defines the maximum message byte size that the broker can receive."
+      },
+      {
+        "id": 29,
+        "question": "What is the recommended JVM heap memory setting for a Kafka Broker?",
+        "options": ["1 GB", "All available physical memory", "Half of physical memory (max 32GB)", "256 MB"],
+        "answer": "Half of physical memory (max 32GB)",
+        "explanation": "It is recommended to set the JVM heap to half of the physical memory, but not more than 32GB."
+      },
+      {
+        "id": 30,
+        "question": "Which file systems are recommended for Kafka deployment?",
+        "options": ["FAT32 or NTFS", "XFS or ZFS", "EXT3", "HDFS"],
+        "answer": "XFS or ZFS",
+        "explanation": "The document recommends using XFS or ZFS file systems for better performance."
+      },
+      {
+        "id": 31,
+        "question": "Which command line tool is used to create and manage topics?",
+        "options": ["kafka-server-start.sh", "kafka-topics.sh", "kafka-console-producer.sh", "kafka-manager.sh"],
+        "answer": "kafka-topics.sh",
+        "explanation": "kafka-topics.sh is used to manage Kafka topics, including creating, deleting, and listing them."
+      },
+      {
+        "id": 32,
+        "question": "Which parameter in 'kafka-topics.sh' defines the number of copies of a partition?",
+        "options": ["--partitions", "--replication-factor", "--copies", "--duplication"],
+        "answer": "--replication-factor",
+        "explanation": "--replication-factor specifies the number of partition replicas for the created topic."
+      },
+      {
+        "id": 33,
+        "question": "What is the default port for the Kafka Broker?",
+        "options": ["2181", "8080", "9092", "3306"],
+        "answer": "9092",
+        "explanation": "The standard default port for Kafka broker communication is 9092."
+      },
+      {
+        "id": 34,
+        "question": "What is the default port for ZooKeeper?",
+        "options": ["2181", "9092", "8088", "22"],
+        "answer": "2181",
+        "explanation": "2181 is the default port for ZooKeeper."
+      },
+      {
+        "id": 35,
+        "question": "Which command starts the console producer?",
+        "options": ["kafka-topics.sh", "kafka-console-consumer.sh", "kafka-console-producer.sh", "kafka-producer-perf-test.sh"],
+        "answer": "kafka-console-producer.sh",
+        "explanation": "kafka-console-producer.sh allows users to enter messages via the console and send them to a topic."
+      },
+      {
+        "id": 36,
+        "question": "When using 'kafka-console-consumer.sh', which flag allows reading from the very beginning of the topic?",
+        "options": ["--start", "--from-beginning", "--all", "--history"],
+        "answer": "--from-beginning",
+        "explanation": "Although the text discusses offsets, the standard flag (implied by reading history/earliest logic) for the console consumer to read all history is --from-beginning (or setting offset to earliest)."
+      },
+      {
+        "id": 37,
+        "question": "What triggers a 'Rebalance' process in a consumer group?",
+        "options": ["High CPU usage", "Disk full", "Changes in consumer group members (e.g., failure or new member)", "Network latency"],
+        "answer": "Changes in consumer group members (e.g., failure or new member)",
+        "explanation": "Rebalancing is triggered when members of a consumer group change, such as new consumers joining or instances failing."
+      },
+      {
+        "id": 38,
+        "question": "What does ISR stand for in Kafka?",
+        "options": ["Internal Server Request", "In-Sync Replicas", "Immediate Service Recovery", "Integrated System Routine"],
+        "answer": "In-Sync Replicas",
+        "explanation": "ISR stands for In-Sync Replicas, which are replicas that are currently in sync with the leader."
+      },
+      {
+        "id": 39,
+        "question": "What is the 'chroot' path used for in the 'zookeeper.connect' configuration?",
+        "options": ["To increase security", "To distinguish different Kafka clusters sharing the same ZooKeeper", "To speed up connection", "To store log files"],
+        "answer": "To distinguish different Kafka clusters sharing the same ZooKeeper",
+        "explanation": "Using a chroot path (e.g., /kafka1) allows multiple Kafka clusters to share the same ZooKeeper cluster."
+      },
+      {
+        "id": 40,
+        "question": "If 'enable-auto-commit' is set to false in a consumer, what must the application do?",
+        "options": ["It cannot consume messages", "It must manually commit offsets", "It must use a transaction", "It automatically retries failed messages"],
+        "answer": "It must manually commit offsets",
+        "explanation": "If auto-commit is disabled, the consumer must manually commit offsets to track progress."
+      },
+      {
+        "id": 41,
+        "question": "What is the advantage of Topic Partitioning?",
+        "options": ["Encryption", "Allowing topic size to exceed single server limits", "Simpler configuration", "Automatic backups"],
+        "answer": "Allowing topic size to exceed single server limits",
+        "explanation": "Partitioning allows a topic's data to span multiple servers, enabling it to exceed the storage capacity of a single node."
+      },
+      {
+        "id": 42,
+        "question": "Which parameter is used to specify the consumer group name in the command line?",
+        "options": ["--id", "--name", "--group", "--cluster"],
+        "answer": "--group",
+        "explanation": "The --group parameter is used to specify the consumer group name."
+      },
+      {
+        "id": 43,
+        "question": "Schemas in Kafka (e.g., using Schema Registry) help in:",
+        "options": ["Compressing data", "Defining message structure and ensuring compatibility", "Encrypting connections", "Managing user roles"],
+        "answer": "Defining message structure and ensuring compatibility",
+        "explanation": "Schemas define the message structure and support forward/backward compatibility for data evolution."
+      },
+      {
+        "id": 44,
+        "question": "What represents the smallest data unit transmitted by Kafka?",
+        "options": ["Batch", "Topic", "Message", "Partition"],
+        "answer": "Message",
+        "explanation": "The smallest data unit transmitted by Kafka is called a message."
+      },
+      {
+        "id": 45,
+        "question": "Where are consumer offsets stored in modern Kafka versions?",
+        "options": ["In ZooKeeper", "In a built-in Kafka topic", "In a local CSV file", "In the producer's memory"],
+        "answer": "In a built-in Kafka topic",
+        "explanation": "Modern Kafka stores offsets in a built-in topic (specifically __consumer_offsets) rather than ZooKeeper."
+      },
+      {
+        "id": 46,
+        "question": "Which command lists all topics in the cluster?",
+        "options": ["kafka-topics.sh --list", "kafka-topics.sh --show", "kafka-list-topics.sh", "kafka-admin.sh --list"],
+        "answer": "kafka-topics.sh --list",
+        "explanation": "The command to view all existing topics is 'kafka-topics.sh --list'."
+      },
+      {
+        "id": 47,
+        "question": "The 'listeners' configuration parameter requires which format?",
+        "options": ["IP only", "Port only", "Protocol://Hostname:Port", "JSON object"],
+        "answer": "Protocol://Hostname:Port",
+        "explanation": "The listeners parameter uses the format 'protocol_name://host_name:port'."
+      },
+      {
+        "id": 48,
+        "question": "What is the effect of 'log.segment.bytes'?",
+        "options": ["Limits total log size", "Determines when a log segment is closed and a new one opens", "Sets the message size limit", "Deletes old logs"],
+        "answer": "Determines when a log segment is closed and a new one opens",
+        "explanation": "When a log segment reaches the size specified by log.segment.bytes, it is closed and a new one is created."
+      },
+      {
+        "id": 49,
+        "question": "If a consumer needs to read simultaneously from multiple partitions, it typically:",
+        "options": ["Creates multiple threads or instances", "Connects to Zookeeper directly", "Uses the push model", "Increases the partition count"],
+        "answer": "Creates multiple threads or instances",
+        "explanation": "Parallel consumption is achieved by having multiple consumers (instances/threads) in a group, each handling different partitions."
+      },
+      {
+        "id": 50,
+        "question": "Which parameter specifies the Zookeeper connection string?",
+        "options": ["broker.id", "zookeeper.connect", "listeners", "log.dirs"],
+        "answer": "zookeeper.connect",
+        "explanation": "zookeeper.connect is used to specify the address and port of the ZooKeeper cluster."
+      }
+    ]
+  }]
