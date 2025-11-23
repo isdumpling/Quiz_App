@@ -41,7 +41,7 @@
 > **JSON Structure Example:**
 >
 ```JSON
-{
+[{
     "id": "bank_custom_01",
     "title": "Key Concepts Quiz",
     "description": "A comprehensive quiz based on the provided document.",
@@ -55,7 +55,7 @@
 }
 // ... generate 50 items in total
 ]
-}
+}]
 ```
 </details>
 
